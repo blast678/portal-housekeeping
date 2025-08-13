@@ -1,0 +1,374 @@
+/* Modern gradient background with subtle variation */
+body {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 50%, #f093fb 100%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.signup-container {
+  width: 420px;
+  margin: 40px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 15px 25px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+/* Glassmorphism accent with gradient variation */
+.signup-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #764ba2, #f093fb, #667eea);
+  border-radius: 20px 20px 0 0;
+}
+
+/* Floating particles effect with different positions */
+.signup-container::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    radial-gradient(circle at 30% 70%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  animation: float 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  25% { transform: rotate(2deg) translate(3px, -1px); }
+  50% { transform: rotate(-1deg) translate(-1px, 3px); }
+  75% { transform: rotate(1deg) translate(2px, -2px); }
+}
+
+.signup-title {
+  text-align: center;
+  margin: 0 0 32px;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.signup-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #764ba2, #f093fb);
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+.error {
+  background: linear-gradient(135deg, #ff6b6b, #ffa8a8);
+  border: none;
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: shake 0.5s ease-in-out;
+}
+
+.error::before {
+  content: '⚠';
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.signup-form input {
+  padding: 18px 20px;
+  font-size: 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+
+.signup-form input::placeholder {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.signup-form input:focus {
+  border-color: #764ba2;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 
+    0 0 0 4px rgba(118, 75, 162, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+.signup-form input:hover:not(:focus) {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Special styling for date input */
+.signup-form input[type="date"] {
+  color: #4a5568;
+  font-family: inherit;
+}
+
+.signup-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: opacity(0.6);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.signup-form input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: opacity(1);
+}
+
+.signup-form button {
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 8px 16px rgba(118, 75, 162, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.signup-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.signup-form button:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.signup-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 8px rgba(118, 75, 162, 0.2);
+}
+
+.signup-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 24px rgba(118, 75, 162, 0.4),
+    0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.signup-form button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 
+    0 4px 8px rgba(118, 75, 162, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: rgba(118, 75, 162, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(118, 75, 162, 0.2);
+  color: #764ba2;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(118, 75, 162, 0.1), rgba(240, 147, 251, 0.1));
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.login-button:hover::before {
+  width: 100%;
+}
+
+.login-button:hover {
+  background: rgba(118, 75, 162, 0.15);
+  border-color: rgba(118, 75, 162, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(118, 75, 162, 0.15);
+  color: #6b46c1;
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(118, 75, 162, 0.1);
+}
+
+/* Success message styling */
+.success {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  border: none;
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.5s ease-out;
+}
+
+.success::before {
+  content: '✓';
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* Form validation states */
+.signup-form input:valid {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.signup-form input:invalid:not(:placeholder-shown) {
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .signup-container {
+    width: calc(100vw - 40px);
+    margin: 30px 20px;
+    padding: 32px 24px;
+  }
+  
+  .signup-title {
+    font-size: 28px;
+  }
+  
+  .signup-form input,
+  .signup-form button,
+  .login-button {
+    padding: 16px 18px;
+  }
+  
+  .signup-form {
+    gap: 16px;
+  }
+}
+
+/* Loading state enhancement */
+.signup-form button:disabled {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  position: relative;
+}
+
+.signup-form button:disabled::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s ease infinite;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Enhanced focus indicators for accessibility */
+.signup-form input:focus-visible {
+  outline: 3px solid rgba(118, 75, 162, 0.5);
+  outline-offset: 2px;
+}
+
+.signup-form button:focus-visible,
+.login-button:focus-visible {
+  outline: 3px solid rgba(118, 75, 162, 0.5);
+  outline-offset: 2px;
+}

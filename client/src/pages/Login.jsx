@@ -227,7 +227,7 @@
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../context/AuthContext"; // adjust path if needed
 import { useNavigate } from "react-router-dom";
-import "./Login.css";
+import "../styles/Login.css";
 
 const Login = () => {
   const [form, setForm] = useState({ identifier: "", password: "" });

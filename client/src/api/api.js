@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api', // server base
+  baseURL: 'http://localhost:4000/api', // server base
   withCredentials: true
 });
 

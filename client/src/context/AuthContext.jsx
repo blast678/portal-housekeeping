@@ -22,8 +22,8 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  const signup = async ({ name, email, password, dob }) => {
-    const res = await api.post('/auth/signup', { name, email, dob, password });
+  const signup = async ({ name, email, password, dob,role }) => {
+    const res = await api.post('/auth/signup', { name, email, dob, password,role });
     const token = res.data.token;
     localStorage.setItem('token', token);
     api.defaults.headers.common['Authorization'] = `Bearer ${token}`;

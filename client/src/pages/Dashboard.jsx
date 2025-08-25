@@ -1,36 +1,49 @@
 // src/pages/Dashboard.jsx
-import React, { useContext, useState, useEffect } from 'react';
-import { AuthContext } from '../context/AuthContext';
-import api from '../api/api';
+import React from "react";
+import "../styles/Dashboard.css"; // optional for styling
+import Navbar from '../components/Navbar'; 
 
 const Dashboard = () => {
-  const { user, logout } = useContext(AuthContext);
-  const [profile, setProfile] = useState(null);
-
-  useEffect(() => {
-    // fetch protected profile
-    async function fetchProfile() {
-      try {
-        const res = await api.get('/protected/profile'); // api includes Authorization header after login
-        setProfile(res.data.user);
-      } catch (err) {
-        console.error('Profile fetch error', err);
-      }
-    }
-    fetchProfile();
-  }, []);
-
   return (
-    <div style={{ maxWidth: 640, margin: '30px auto' }}>
-      <h1>Dashboard</h1>
-      <p>Welcome, {user?.name || user?.email}</p>
-      {profile && (
-        <div>
-          <h3>Profile from server (decoded token):</h3>
-          <pre>{JSON.stringify(profile, null, 2)}</pre>
+    <div className="dashboard-container">
+      <Navbar/>
+      {/* Welcome Section */}
+      <div className="welcome-box">
+        <h1>Welcome to Your Dashboard</h1>
+        <p>Manage your housekeeping services with ease.</p>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="stats-section">
+        <div className="stat-card">
+          <h2>5</h2>
+          <p>Total Bookings</p>
         </div>
-      )}
-      <button onClick={logout}>Logout</button>
+        <div className="stat-card">
+          <h2>2</h2>
+          <p>Pending Services</p>
+        </div>
+        <div className="stat-card">
+          <h2>3</h2>
+          <p>Completed Tasks</p>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="actions-section">
+        <button className="action-btn">📅 Book a Service</button>
+        <button className="action-btn">🧹 View Services</button>
+        <button className="action-btn">📞 Contact Support</button>
+      </div>
+
+      {/* Upcoming Services */}
+      <div className="upcoming-section">
+        <h2>Upcoming Bookings</h2>
+        <ul>
+          <li>Vacuum Cleaning - 16 Aug 2025</li>
+          <li>Mopping - 18 Aug 2025</li>
+        </ul>
+      </div>
     </div>
   );
 };

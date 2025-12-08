@@ -1,41 +1,56 @@
-// models/serviceModel.js
+  // models/serviceModel.js
 const db = require('../config/db');
 
 // CREATE
-async function createService({ provider_id, title, price, time_req }) {
-  const [result] = await db.query(
-    'INSERT INTO services (provider_id, title, price, time_req) VALUES (?, ?, ?, ?)',
-    [provider_id, title, price, time_req]
-  );
+async function createService({ provider_id, title, description=null, category=null, price, time_req }) {
+  const sql = `
+    INSERT INTO services (
+      provider_id, title, description, category, price, time_req
+    ) VALUES (?, ?, ?, ?, ?, ?)
+  `;
+  const [result] = await db.query(sql, [provider_id, title, description, category, price, time_req]);
   return result;
 }
 
+
+// READ by ID - FIXED FUNCTION NAME
+async function findById(id) {
+  const [rows] = await db.query('SELECT * FROM services WHERE id = ?', [id]);
+  return rows[0]; // Return single service, not array
+}
 
 // READ by name
 async function findByService(id) {
   const [rows] = await db.query('SELECT * FROM Services WHERE id = ?', [id]);
   return rows;
 }
-
-// DELETE by name
+// DELETE by ID
 async function delService(id) {
-  const [result] = await db.query('DELETE FROM Services WHERE id = ?', [id]);
+  const [result] = await db.query('DELETE FROM services WHERE id = ?', [id]);
   return result;
 }
 
-// UPDATE by name
-async function updService(id,title, price, time_req) {
+// UPDATE by ID
+async function updService(id, title, price, time_req) {
   const [result] = await db.query(
-    'UPDATE Services SET title =?,price = ?, time_req = ? WHERE id = ?',
-    [title,price, time_req, id]
+    'UPDATE services SET title = ?, price = ?, time_req = ? WHERE id = ?',
+    [title, price, time_req, id]
   );
   return result;
 }
 
 // READ all
 async function getAllServices() {
-  const [rows] = await db.query('SELECT * FROM Services');
+  const [rows] = await db.query('SELECT * FROM services');
   return rows;
 }
 
-module.exports = { createService, findByService, delService, updService, getAllServices };
+// FIXED EXPORTS - Added findById
+module.exports = { 
+  createService, 
+  findById,        // NEW - matches controller call
+  findByService,   // Keep old one if used elsewhere
+  delService, 
+  updService, 
+  getAllServices 
+};

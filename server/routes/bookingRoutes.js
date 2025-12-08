@@ -5,9 +5,9 @@ const bookingController = require('../controllers/bookingController');
 const {authMiddleware} = require('../middleware/authMiddleware');
 
 // Protected routes
-router.post('/', authMiddleware, bookingController.createBooking);
-router.get('/', authMiddleware, bookingController.getUserBookings);
-router.put('/:id', authMiddleware, bookingController.updateBooking);
-router.delete('/:id', authMiddleware, bookingController.deleteBooking);
+router.post('/', authMiddleware, bookingController.createBookingController);
+router.get('/', authMiddleware, bookingController.getBookingByIdController);
+router.put('/:id', authMiddleware, bookingController.updateBookingStatusController);
+router.delete('/:id', authMiddleware, bookingController.deleteBookingController);
 
 module.exports = router;

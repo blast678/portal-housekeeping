@@ -60,10 +60,11 @@ exports.loginUser = async (req, res) => {
     if (rows.length === 0) return res.status(401).json({ message: 'Invalid credentials' });
 
     const user = rows[0];
+    console.log(user);  
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(401).json({ message: 'Invalid credentials' });
 
-    const token = createToken({ id: user.id, name: user.name, email: user.email });
+    const token = createToken({ id: user.id, name: user.name, email: user.email,role:user.role });
 
     return res.status(200).json({ message: 'Login successful', token });
   } catch (err) {

@@ -9,18 +9,20 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   // load token on mount
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        setUser(decoded);
-        api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      } catch (e) {
-        console.warn('Invalid token in storage', e);
-      }
+useEffect(() => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    try {
+      const decoded = jwtDecode(token);
+      console.log('🔍 Full decoded JWT:', decoded); // DEBUG: See full JWT content
+      console.log('🔍 Role from JWT:', decoded.role); // DEBUG: See role specifically
+      setUser(decoded);
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } catch (e) {
+      console.warn('Invalid token in storage', e);
     }
-  }, []);
+  }
+}, []);
 
   const signup = async ({ name, email, password, dob,role }) => {
     const res = await api.post('/auth/signup', { name, email, dob, password,role });

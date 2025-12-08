@@ -1,6 +1,9 @@
 // server/models/userModel.js
 const db = require('../config/db');
-
+async function findById(id) {
+  const [rows] = await db.query('SELECT * FROM users WHERE id = ?', [id]);
+  return rows[0]; // Return single service, not array
+}
 // returns [rows]
 async function findByEmail(email) {
   const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
@@ -20,4 +23,5 @@ async function createUser({ name, email, dob, passwordHash, role }) {
   return result;
 }
 
-module.exports = { findByEmail, createUser,delEmail };
+module.exports = { findByEmail,findById, createUser,delEmail };
+

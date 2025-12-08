@@ -2,22 +2,33 @@
 const serviceModel = require('../models/serviceModel');
 
 // CREATE
+// controllers/servicesController.j
+
 async function createService(req, res) {
   try {
-    // Expect 'provider_id' as well (source depends on your app, e.g., req.body or req.user)
-    const { provider_id, title, price, time_req } = req.body;
+    const { title, description = null, category = null, price, time_req } = req.body;
 
+    // provider_id MUST be from the authenticated user attached by middleware
+    const provider_id = req.user.id;
+    console.log("Creating service for provider_id:", req.user.id);
+    console.log("Service data:", req.body);
+
+    // Validate required fields
     if (!provider_id || !title || !price || !time_req) {
-      return res.status(400).json({ message: "All fields are required, including provider_id" });
+      return res.status(400).json({ message: 'provider_id, title, price, and time_req are required' });
     }
 
-    const result = await serviceModel.createService({ provider_id, title, price, time_req });
-    res.status(201).json({ message: "Service created", serviceId: result.insertId });
-  } catch (err) {
-    console.error("Error creating service:", err);
-    res.status(500).json({ error: "Failed to create service" });
+    const result = await serviceModel.createService({ provider_id, title, description, category, price, time_req });
+
+    return res.status(201).json({ message: 'Service created', serviceId: result.insertId });
+  } catch (error) {
+    console.error('Error creating service:', error);
+    return res.status(500).json({ message: 'Internal server error' });
   }
 }
+
+
+
 
 
 // READ ALL
